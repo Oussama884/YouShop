@@ -1,18 +1,22 @@
-<?php include 'includes/header.php'; ?>
+<?php include 'includes/header.php';
+    include '/database.php'
+ ?>
 <h1 class="text-3xl font-bold mb-4">Catégories</h1>
 <form method="post" class="flex gap-3 mb-4">
   <input name="nom" placeholder="Nom de la catégorie" required class="rounded border px-3 py-2">
   <button name="save" class="rounded bg-orange-500 text-white px-4 py-2">Ajouter</button>
 <?php
+
  $dsn = 'mysql:host=localhost;dbname=youshop';
   $user = 'root';
 $pass = '';
 $pdo = new PDO($dsn, $user, $pass);
+var_dump(isset($_POST['save']));
 
 if (isset($_POST['save'])) {
 
     $nom = $_POST['nom'];
-
+    
     $sql = 'INSERT IGNORE INTO categorie(nom) VALUES (?)';
 
     $prapre_sql = $pdo->prepare($sql);
@@ -28,12 +32,8 @@ if (isset($_POST['save'])) {
 </form>
 
 <?php
-try {
-    $dsn = 'mysql:host=localhost;dbname=youshop';
-    $user = 'root';
-    $pass = '';
-    $pdo = new PDO($dsn, $user, $pass);
-    echo "Connexion réussie";
+
+  
     $Select_categories = 'SELECT * FROM categorie';
     $affichage_categories = $pdo->query($Select_categories);
     $res = $affichage_categories->fetchAll(PDO::FETCH_ASSOC);
@@ -60,19 +60,17 @@ try {
             </div>
         ";
     }
-    if(isset($_POST['delete'])){
+ //suppression categorie
         $id=$_POST['id'];
         echo "id :$id";
         $sql='DELETE FROM categorie WHERE id=?';
-        $prepare_delete=$pdo->prepare($prapre_sql);
-        $dele=$prapre_sql->execute([$id]);
+        $prepare_delete=$pdo->prepare($sql);
+        $dele=$prepare_delete->execute([$id]);
         echo"succes";
     
-    }
+    
 
-} catch (PDOException $e) {
-    echo "Erreur : " . $e->getMessage();
-}
+
 ?>
 
 <?php include 'includes/footer.php'; ?>

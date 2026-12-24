@@ -60,3 +60,14 @@ INSERT INTO produits (nom, quantite, prix, imag, id_categorie) VALUES
 ('Chaise de bureau',4, 1200, 'images/chaise.jpg', 6),
 ('Lampe LED',7, 120, 'images/lampe.jpg', 6),
 ('Table de bureau',29, 1500, 'images/table.jpg', 6);
+INSERT INTO tags (nom) VALUES
+('Nouveau'),
+('Promotion'),
+('Best Seller'),
+('Populaire'),
+('Soldes'),
+('Exclusif'),
+('Tendance'),
+('Qualité Premium'),
+('Petit Prix'),
+('Recommandé');
